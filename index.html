@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Intervjuguide – Individfaktorer i BI-användning</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f5f3ee;
+    --surface: #ffffff;
+    --surface2: #f0ede6;
+    --border: #ddd9d0;
+    --text: #1a1917;
+    --muted: #6b6860;
+    --faint: #9b9890;
+    --accent: #2d2d2d;
+    --font: 'IBM Plex Sans', sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+  }
+
+  body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 48px 24px 80px;
+  }
+
+  .page {
+    max-width: 780px;
+    margin: 0 auto;
+  }
+
+  .page-header {
+    margin-bottom: 40px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--border);
+  }
+  .page-header h1 {
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+    margin-bottom: 8px;
+  }
+  .page-header .subtitle {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 14px;
+  }
+  .meta {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    background: var(--surface2);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    letter-spacing: 0.02em;
+  }
+
+  .block {
+    margin-bottom: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .block-header {
+    padding: 14px 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: var(--surface);
+    transition: background 0.15s;
+    user-select: none;
+  }
+  .block-header:hover { background: var(--surface2); }
+
+  .block-left {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    flex: 1;
+  }
+
+  .block-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .block-info { flex: 1; }
+  .block-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    line-height: 1.4;
+  }
+  .block-meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 4px;
+    flex-wrap: wrap;
+  }
+  .block-sub {
+    font-size: 11px;
+    color: var(--faint);
+  }
+  .theory-tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    padding: 1px 6px;
+    border-radius: 3px;
+    border: 1px solid;
+    font-weight: 500;
+  }
+
+  .chevron {
+    font-size: 11px;
+    color: var(--faint);
+    transition: transform 0.2s;
+    flex-shrink: 0;
+  }
+  .chevron.open { transform: rotate(180deg); }
+
+  .block-body {
+    display: none;
+    border-top: 1px solid var(--border);
+  }
+  .block-body.open { display: block; }
+
+  .question {
+    padding: 14px 18px 14px 54px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+  .question:last-of-type { border-bottom: none; }
+
+  .q-num {
+    position: absolute;
+    left: 18px;
+    top: 16px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--faint);
+  }
+
+  .q-text {
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.65;
+    margin-bottom: 5px;
+  }
+  .q-note {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.55;
+    padding-left: 12px;
+    border-left: 2px solid var(--border);
+    margin-top: 6px;
+  }
+  .q-scale {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--faint);
+    margin-top: 5px;
+  }
+
+  .follow-ups {
+    margin-top: 32px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px 18px 18px 18px;
+  }
+  .follow-ups h3 {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--faint);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .follow-ups ul { list-style: none; }
+  .follow-ups li {
+    font-size: 13px;
+    color: var(--muted);
+    padding: 5px 0 5px 18px;
+    position: relative;
+    border-bottom: 1px solid var(--border);
+    line-height: 1.5;
+  }
+  .follow-ups li:last-child { border-bottom: none; }
+  .follow-ups li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--faint);
+    font-family: var(--mono);
+  }
+
+  .b1 .block-num { background: #ede9fb; color: #5040b8; }
+  .b2 .block-num { background: #ddf3eb; color: #0f6e56; }
+  .b3 .block-num { background: #fde8e0; color: #99391d; }
+  .b4 .block-num { background: #deeefa; color: #185fa5; }
+  .b5 .block-num { background: #faecd8; color: #854f0b; }
+  .b6 .block-num { background: #eeece5; color: #5f5e5a; }
+
+  .t-iq  { background: #ddf3eb; color: #0f6e56; border-color: #9fd8c5; }
+  .t-br  { background: #ede9fb; color: #5040b8; border-color: #afa9ec; }
+  .t-utaut { background: #fde8e0; color: #99391d; border-color: #f4c3b2; }
+  .t-org { background: #eeece5; color: #5f5e5a; border-color: #d2d0c6; }
+
+  @media print {
+    body { background: white; padding: 24px; }
+    .block-body { display: block !important; }
+    .chevron { display: none; }
+    .block-header { cursor: default; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="page-header">
+    <h1>Intervjuguide – Individfaktorer i BI-användning</h1>
+    <p class="subtitle">Semistrukturerad intervju · Tidslängd: 25–40 minuter · Kandidatuppsats SYSK16<br>Följ upp svar med fördjupande frågor löpande. Klicka på block för att expandera.</p>
+    <div class="meta">
+      <span class="badge">6 tematiska block</span>
+      <span class="badge">23 huvudfrågor</span>
+      <span class="badge">Abduktiv ansats</span>
+      <span class="badge">Lunds universitet</span>
+    </div>
+  </div>
+
+  <!-- Block 1 -->
+  <div class="block b1">
+    <div class="block-header" onclick="toggle(this)">
+      <div class="block-left">
+        <div class="block-num">1</div>
+        <div class="block-info">
+          <div class="block-title">Bakgrund och beslutskontext</div>
+          <div class="block-meta">
+            <span class="block-sub">Bygger förtroende · ger jämförbar bakgrundsdata · 4 frågor</span>
+          </div>
+        </div>
+      </div>
+      <span class="chevron open">▼</span>
+    </div>
+    <div class="block-body open">
+      <div class="question">
+        <span class="q-num">Q1</span>
+        <div class="q-text">Kan du kort beskriva din roll och dina huvudsakliga arbetsuppgifter?</div>
+        <div class="q-note">Underlag till respondenttabellen – yrkestitel, bransch, ansvarsnivå.</div>
+      </div>
+      <div class="question">
+        <span class="q-num">Q2</span>
+        <div class="q-text">Hur länge har du arbetat med BI-system, och hur ser din användning ut i praktiken – bygger du rapporter själv eller tar du mer del av färdiga dashboards?</div>
+        <div class="q-note">Avgör position på erfarenhetsskalan och typ av BI-kontakt. Central för erfarenhet som modererande variabel i UTAUT.</div>
+      </div>
+      <div class="question">
+        <span class="q-num">Q3</span>
+        <div class="q-text">Hur ofta fattar du beslut i ditt arbete, och vilken typ av beslut är vanligast – strategiska, taktiska eller operativa?</div>
+      </div>
+      <div class="question">
+        <span class="q-num">Q4</span>
+        <div class="q-text">På en skala 1–10, hur skulle du skatta din erfarenhet av BI-system? Vad grundar du den skattningen på?</div>
+        <div class="q-scale">Skala: 1 = nybörjare · 10 = expert</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Block 2 -->
+  <div class="block b2">
+    <div class="block-header" onclick="toggle(this)">
+      <div class="block-left">
+        <div class="block-num">2</div>
+        <div class="block-info">
+          <div class="block-title">Faktisk BI-användning</div>
+          <div class="block-meta">
+            <span class="block-sub">Mäter användningsmönster ·</span>
+            <span class="theory-tag t-utaut">UTAUT</span>
+          </div>
+        </div>
+      </div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="block-body">
+      <div class="question">
+        <span class="q-num">Q5</span>
+        <div class="q-text">I vilken utsträckning använder du data när du fattar beslut?</div>
+        <div class="q-scale">Skala: 1 = aldrig · 5 = alltid</div>
+      </div>
+      <div class="question">
+        <span class="q-num">Q6</span>
+        <div class="q-text">I vilka typer av beslut använder du data mest, och finns det situationer där du väljer att inte använda data trots att det finns tillgängligt?</div>
+        <div class="q-note">Fångar selektiv användning – kopplat till Performance Expectancy i UTAUT. Vad upplever användaren att systemet faktiskt bidrar med?</div>
+      </div>
+      <div class="question">
+        <span class="q-num">Q7</span>
+        <div class="q-text">Använder du data primärt för att bekräfta, stödja eller aktivt styra dina beslut?</div>
+        <div class="q-note">Identifierar mognadsnivå i dataanvändning och hur Performance Expectancy tar sig uttryck i praktiken.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Block 3 -->
+  <div class="block b3">
+    <div class="block-header" onclick="toggle(this)">
+      <div class="block-left">
+        <div class="block-num">3</div>
+        <div class="block-info">
+          <div class="block-title">Kognitiva begränsningar och beslutsprocess</div>
+          <div class="block-meta">
+            <span class="theory-tag t-br">Bounded Rationality</span>
+            <span class="theory-tag t-utaut">UTAUT</span>
+          </div>
+        </div>
+      </div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="block-body">
+      <div class="question">
+        <span class="q-num">Q8</span>
+        <div class="q-text">Kan du beskriva ett konkret beslut du nyligen fattade – från att du identifierade behovet till att du fattade beslutet? Vilken roll spelade data i den processen?</div>
+        <div class="q-note">Genererar analysbart material. Fördjupa alltid: Vad var första steget? När kom data in? Vad vägde tyngst – data eller erfarenhet?</div>
+      </div>
+      <div class="question">
+        <span class="q-num">Q9</span>
+        <div class="q-text">Finns det situationer där du fattar beslut utan att konsultera BI-systemet, trots att data finns tillgänglig? Vad avgör om du väljer att använda systemet eller inte?</div>
+        <div class="q-note">Fångar bounded rationality i praktiken – när kognitiv kostnad eller tidsbrist gör att beslutsfattaren väljer bort BI-data.</div>
+      </div>
+      <div class="question">
+        <span class="q-num">Q10</span>
+        <div class="q-text">Hur balanserar du din erfarenhet och magkänsla mot vad systemet visar – särskilt när de pekar åt olika håll?</div>
+        <div class="q-note">Belyser spänningen mellan erfarenhetsbaserat beslutsfattande och datadrivet beslutsfattande.</div>
+      </div>
+      <div class="question">
+        <span class="q-num">Q11</span>
+        <div class="q-text">Påverkar tidspress eller informationsöverflöd hur du använder BI-systemet? Vad gör du annorlunda när det är bråttom eller när det finns mycket data att ta in?</div>
+        <div class="q-note">Kopplar direkt till bounded rationality – tidsbrist och informationsöverflöd som begränsningar för BI-användning.</div>
+      </div>
+      <div class="question">
+        <span class="q-num">Q12</span>
+        <div class="q-text">Har din användning av BI-system förändrats med åren? På vilket sätt?</div>
+        <div class="q-note">Fångar hur erfarenhet som modererande variabel (UTAUT) förändrar förhållandet till systemet över tid.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Block 4 -->
+  <div class="block b4">
+    <div class="block-header" onclick="toggle(this)">
+      <div class="block-left">
+        <div class="block-num">4</div>
+        <div class="block-info">
+          <div class="block-title">Tillit till data och informationskvalitet</div>
+          <div class="block-meta">
+            <span class="theory-tag t-iq">IQ-ramverket</span>
+            <span class="theory-tag t-br">Bounded Rationality</span>
+          </div>
+        </div>
+      </div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="block-body">
+      <div class="question">
+        <span class="q-num">Q13</span>
+        <div class="q-text">När du tittar på data i ett BI-system – hur avgör du om du litar på informationen du ser?</div>
+        <div class="q-note">Fångar Inneboende IQ – upplevd noggrannhet och objektivitet. Erfarna användare tenderar att prioritera denna dimension.</div>
+      </div>
+      <div class="question">
+        <span class="q-num">Q14</span>
+        <div class="q-text">Upplever du att du förstår var datan kommer ifrån och hur den är beräknad? Spelar det roll för hur mycket du litar på den?</div>
+        <div class="q-note">Kopplar till Kontextuell IQ – förståelse av datakontext som förutsättning för tillit.</div>
+      </div>
+      <div class="question">
+        <span class="q-num">Q15</span>
+        <div class="q-text">Hur lätt eller svårt upplever du att det är att tolka och förstå informationen som presenteras i systemet? Finns det visualiseringar eller rapporter som känns svåra att ta till sig?</div>
+        <div class="q-note">Fångar Representativ IQ – tolkningsbarhet och begriplighet. Oerfarna användare prioriterar denna dimension, och hög kognitiv kostnad kopplar till bounded rationality.</div>
+      </div>
+      <div class="question">
+        <span class="q-num">Q16</span>
+        <div class="q-text">Har det hänt att du sett data i ett BI-system som kändes fel eller ovanlig? Vad gjorde du då?</div>
+        <div class="q-note">Ger konkret exempel på hur individen hanterar upplevda datakvalitetsproblem.</div>
+      </div>
+      <div class="question">
+        <span class="q-num">Q17</span>
+        <div class="q-text">Vad händer i din organisation om ett beslut baserat på data visar sig vara fel – påverkar det hur villig du är att luta dig mot data framöver?</div>
+        <div class="q-note">Belyser hur negativa erfarenheter påverkar Performance Expectancy och framtida BI-användning.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Block 5 -->
+  <div class="block b5">
+    <div class="block-header" onclick="toggle(this)">
+      <div class="block-left">
+        <div class="block-num">5</div>
+        <div class="block-info">
+          <div class="block-title">Systemkomplexitet och analytisk kompetens</div>
+          <div class="block-meta">
+            <span class="theory-tag t-utaut">UTAUT</span>
+            <span class="theory-tag t-iq">IQ-ramverket</span>
+          </div>
+        </div>
+      </div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="block-body">
+      <div class="question">
+        <span class="q-num">Q18</span>
+        <div class="q-text">Hur bekväm känner du dig med att tolka data från BI-system – inte systemet i sig, utan själva datan det presenterar?</div>
+        <div class="q-scale">Skala: 1 = inte alls bekväm · 5 = mycket bekväm</div>
+        <div class="q-note">Mäter analytisk kompetens separat från systemvana – kopplar till Effort Expectancy i UTAUT.</div>
+      </div>
+      <div class="question">
+        <span class="q-num">Q19</span>
+        <div class="q-text">Vad är det första du tänker på när du öppnar ett BI-verktyg? Känns det naturligt att navigera, eller kräver det ansträngning?</div>
+        <div class="q-note">Fångar Effort Expectancy – central modererande faktor beroende på erfarenhetsnivå.</div>
+      </div>
+      <div class="question">
+        <span class="q-num">Q20</span>
+        <div class="q-text">Hur lärde du dig använda systemet – fick du formell utbildning, lärde du dig själv, eller av kollegor? Vad tror du det har betytt för hur du använder det idag?</div>
+        <div class="q-note">Kopplar kompetensutvecklingsväg till nuvarande adoption och Facilitating Conditions i UTAUT.</div>
+      </div>
+      <div class="question">
+        <span class="q-num">Q21</span>
+        <div class="q-text">Finns det funktioner eller rapporter i ert BI-system som du väljer att inte använda – och i så fall varför?</div>
+        <div class="q-note">Identifierar systemkomplexitet som hinder – bounded rationality och Effort Expectancy samverkar här.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Block 6 -->
+  <div class="block b6">
+    <div class="block-header" onclick="toggle(this)">
+      <div class="block-left">
+        <div class="block-num">6</div>
+        <div class="block-info">
+          <div class="block-title">Reflektion och organisatorisk kontext</div>
+          <div class="block-meta">
+            <span class="block-sub">Syntetiserande · avslutar intervjun ·</span>
+            <span class="theory-tag t-org">Org-kontext</span>
+          </div>
+        </div>
+      </div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="block-body">
+      <div class="question">
+        <span class="q-num">Q22</span>
+        <div class="q-text">Hur används BI-systemet i din organisation generellt – är det ett gemensamt diskussionsunderlag eller mer ett individuellt verktyg?</div>
+        <div class="q-note">Fångar Social Influence i UTAUT – hur omgivningens normer påverkar individens användning.</div>
+      </div>
+      <div class="question">
+        <span class="q-num">Q23</span>
+        <div class="q-text">Om du tänker på ett beslut du är nöjd med och ett du är mindre nöjd med – kan du se i efterhand om BI-data spelade en avgörande roll i något av fallen?</div>
+        <div class="q-note">Syntetiserande avslutning som kopplar empiri till teori om faktisk nytta och Performance Expectancy.</div>
+      </div>
+      <div class="question">
+        <span class="q-num">Q24</span>
+        <div class="q-text">Vad tror du skiljer en person som verkligen drar nytta av BI-system från en som inte gör det – vad handlar det om enligt dig?</div>
+        <div class="q-note">Respondenternas egna "teorier" kan direkt bekräfta eller utmana de teoretiska teman kring erfarenhet, teknikacceptans och informationskvalitet. Spara alltid till sist.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Follow-ups -->
+  <div class="follow-ups">
+    <h3>Standardiserade följdfrågor – använd löpande</h3>
+    <ul>
+      <li>Kan du ge ett konkret exempel?</li>
+      <li>Hur tänkte du då / hur gjorde du då?</li>
+      <li>Vad tror du det beror på?</li>
+      <li>Har det förändrats över tid – hur såg det ut för 2–3 år sedan?</li>
+      <li>Hur säker var du i beslutet?</li>
+      <li>Vad hade hänt om du inte haft tillgång till data?</li>
+    </ul>
+  </div>
+
+</div>
+
+<script>
+function toggle(header) {
+  const body = header.nextElementSibling;
+  const chevron = header.querySelector('.chevron');
+  const isOpen = body.classList.contains('open');
+  body.classList.toggle('open', !isOpen);
+  chevron.classList.toggle('open', !isOpen);
+}
+</script>
+</body>
+</html>
